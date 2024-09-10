@@ -19,6 +19,10 @@ engine
     source
     tests
 
+game
+    include
+    source
+
 build (gitignored)
     x64
     arch (steamdeck)
@@ -29,6 +33,9 @@ scripts
     ...
 
 CMakeLists.txt
-.gitignore
+ReadMe.md
 
+
+.gitignore
+(more github stuff)
 
