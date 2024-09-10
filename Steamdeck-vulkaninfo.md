@@ -1,3 +1,4 @@
+```
 ==========
 VULKANINFO
 ==========
@@ -1911,5 +1912,5 @@ VkPhysicalDeviceYcbcrImageArraysFeaturesEXT:
 VkPhysicalDeviceZeroInitializeWorkgroupMemoryFeatures:
 ------------------------------------------------------
 	shaderZeroInitializeWorkgroupMemory = true
-
+```
 
