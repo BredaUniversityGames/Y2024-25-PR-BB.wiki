@@ -32,6 +32,10 @@ python automation
 batch stuff
 ...
 
+## shaders
+source for shaders
+TODO: could also be in assets
+
 ## root
 
 CMakeLists.txt
@@ -39,4 +43,8 @@ ReadMe.md
 .gitignore 
 .gitattributes (for lfs)
 .gitmodules (for third party libraries)
+
+TODO: remove imgui.ini and set a default
+
+
 
