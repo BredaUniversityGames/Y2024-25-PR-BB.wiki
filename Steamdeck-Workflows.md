@@ -16,7 +16,22 @@ To make use of any of these features some basic steps need to be required first.
 
 ## Uploading
 
-TODO
+First, make sure you have followed the basic setup section and are able to connect to the SteamOS Devkit Client, this also means having your hotspot on.
+
+In the SteamOS Devkit Client head over to the Title Upload option in the menu bar.
+
+### Windows Executable
+// TODO: remove this later since we shouldnt do this
+
+Use the following sections:
+![image](https://github.com/user-attachments/assets/f7149351-12f8-4760-8ffd-44ab4e51e2b0)
+This will use a Windows build, because Steam Play is selected.
+
+Currently the steam_build folder is something that manually has to be set up. You can create the folder yourself and copy over the assets and shaders folders. Finally copy over the executable into this folder.
+
+### Linux Executable
+todo
+
 
 ## GPU profiling
 
