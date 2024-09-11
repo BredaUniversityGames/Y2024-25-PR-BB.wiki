@@ -20,15 +20,6 @@ First, make sure you have followed the basic setup section and are able to conne
 
 In the SteamOS Devkit Client head over to the Title Upload option in the menu bar.
 
-### Windows Executable
-// TODO: remove this later since we shouldnt do this
-
-Use the following sections:
-![image](https://github.com/user-attachments/assets/f7149351-12f8-4760-8ffd-44ab4e51e2b0)
-This will use a Windows build, because Steam Play is selected.
-
-Currently the steam_build folder is something that manually has to be set up. You can create the folder yourself and copy over the assets and shaders folders. Finally copy over the executable into this folder.
-
 ### Linux Executable
 
 For this we require a Linux executable that can run natively on the deck follow [this guide](https://github.com/BredaUniversityGames/Y2024-25-PR-BB/wiki/Building-for-Linux) first, if you haven't already.
@@ -43,6 +34,7 @@ Use the following sections:
 
 Currently the steam_build folder is something that manually has to be set up. You can create the folder yourself and copy over the assets and shaders folders. Finally copy over the executable into this folder.
 
+When everything matches the image above, and you have set up the steam_build folder with all the correct data, you can hit "Upload".
 
 ## GPU profiling
 
