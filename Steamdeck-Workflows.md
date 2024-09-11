@@ -57,7 +57,7 @@ We can also use RenderDoc on the deck should we need the information.
 
 This can be achieved through the SteamOS Devkit Client. In the devkit menu there is an option to enable captures: "RenderDoc captures enabled" make sure this is checked. And that the path points to a valid installation of RenderDoc.
 
-First make sure to have RenderDoc version 1.27 installed. This means uninstalling the current version and installing it from here, https://renderdoc.org/builds.
+First make sure to have RenderDoc version 1.34 installed. This means uninstalling the current version and installing it from here, https://renderdoc.org/builds.
 
 When opening RenderDoc head over to the menu item Tools and from there select Remote Host Manager. In here you can add the IPv4 address you also use for the SteamOS Devkit Client.
 
