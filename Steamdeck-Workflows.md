@@ -53,10 +53,14 @@ Hitting RGP Capture, should at this point work correctly and open the RGP profil
 
 ## Renderdoc capture
 
-We can also use RenderDoc on the deck should we need the information. This can be achieved through the SteamOS Devkit Client.
+We can also use RenderDoc on the deck should we need the information. 
 
-First make sure to have RenderDoc version 1.27 installed. This means uninstalling the current version and installing it from here https://renderdoc.org/builds.
+This can be achieved through the SteamOS Devkit Client. In the devkit menu there is an option to enable captures: "RenderDoc captures enabled" make sure this is checked. And that the path points to a valid installation of RenderDoc.
 
+First make sure to have RenderDoc version 1.27 installed. This means uninstalling the current version and installing it from here, https://renderdoc.org/builds.
 
-notes:
-- Renderdoc 1.27 required
+When opening RenderDoc head over to the menu item Tools and from there select Remote Host Manager. In here you can add the IPv4 address you also use for the SteamOS Devkit Client.
+
+If you now launch the application on the deck and hit the "Refresh selected" button in RenderDoc, it should show an application that you can select and then hit "Connect to app".
+
+Now in RenderDoc you can hit the "Capture Frame(s) Immediately" to make a capture. However to be able to inspect it, it first has to be copied over to your machine. Do this by right-clicking on the capture and hitting "save", you can now select a directory to save it to. Now it will start copying over the data over the network, this might take a while.
