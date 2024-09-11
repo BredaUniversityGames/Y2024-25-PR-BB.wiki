@@ -53,7 +53,10 @@ Hitting RGP Capture, should at this point work correctly and open the RGP profil
 
 ## Renderdoc capture
 
-TODO
+We can also use RenderDoc on the deck should we need the information. This can be achieved through the SteamOS Devkit Client.
+
+First make sure to have RenderDoc version 1.27 installed. This means uninstalling the current version and installing it from here https://renderdoc.org/builds.
+
 
 notes:
 - Renderdoc 1.27 required
