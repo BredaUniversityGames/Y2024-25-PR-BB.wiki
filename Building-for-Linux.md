@@ -10,9 +10,11 @@ WSL is an emulator for Linux that can be used on Windows. Through this, we can c
 3. After this has finished, reboot your system.
 4. After reboot, it should launch the command line and you can fill out some information for username and password.
 5. Then we have to run some command so we can successfully work with wsl and compile programs, these are:
-  a. sudo apt-get update
-  b. sudo apt install cmake gcc ninja-build build-essential gdb vulkan-validationlayers -y
-  c. sudo apt-get install libvulkan-dev libsdl2-dev -y
+```  
+sudo apt-get update
+sudo apt install cmake gcc ninja-build build-essential gdb vulkan-validationlayers -y
+sudo apt-get install libvulkan-dev libsdl2-dev -y
+```
 6. You can now return to Visual Studio, and select WSL-GCC-Debug in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
 7. Now select Engine from the startup projects and run it.
 
