@@ -4,7 +4,7 @@ This page describes some of the workflows to use with the Steamdeck, such as upl
 
 To make use of any of these features some basic steps need to be required first. Most of the information here is based on the actual documentation and I recommend to read that through as well, especially if you get stuck. https://partner.steamgames.com/doc/steamdeck/loadgames?l=romanian
 
-1. Install Steam OS Devkit Client. Click this link and open with steam to install: [Steam Install Link](steam://install/943760) 
+1. Install Steam OS Devkit Client. The link can be found in this page https://partner.steamgames.com/doc/steamdeck/devkits
 2. Then you need to enable developer mode on your Steam Deck. This can be achieved by going to the Settings menu and clicking the System menu. From there you can enable it.
 3. Then head to the bottom of all the setting options and enter the Developer menu. From there, enable the following settings:
   a. System tracing
