@@ -45,4 +45,4 @@ TEST(ShouldBeCommented, GuaranteedFail)
 }
 ```
 
-Google Test contain many more capabilities like Test Fixtures, Mocking, etc... This guid will be expanded if these features prove useful in the context of the project.
+Google Test contains many more capabilities like Test Fixtures, Mocking, etc... This guid will be expanded if these features prove useful in the context of the project.
