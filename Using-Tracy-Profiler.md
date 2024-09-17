@@ -18,4 +18,34 @@ Tracy is integrated in our project, so we can also use it to profile the Steamde
 
 # Integrating Tracy into your code
 
+Tracy requires commands to be sent from the application to the tracy client, which sends them out to be picked up by the server.
+These commands are sent using Macros in your code. 
+
+To add a whole function to be profiled place ``ZoneScoped;`` as the first line in the function.
+
+
+    void PerformanceTracker::Render()
+    {
+        ZoneScoped;
+        ...
+    }
+
+A function with multiple zones will need to declare a zone variable as the parent of the child zones it will contain.
+
+Declare the variable with 
+
+    void Engine::Run()
+    {
+     ZoneNamed(zone, "Engine Run"); // zone is the ScopedZone variable
+
+        {
+            ZoneNamedN(zone, "ImGui Render", true); // use zone as parent zone
+            ImGui::Render();
+        }
+
+    }
+
+For more information refer to the official documentation -> [tracy.pdf](https://github.com/wolfpld/tracy/releases/download/v0.11.1/tracy.pdf)
+
+
 
