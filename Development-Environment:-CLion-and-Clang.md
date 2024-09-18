@@ -1,6 +1,7 @@
 # Setting up IDE - CLion
 
 Install CLion from their website: [Link](https://www.jetbrains.com/clion/)
+
 You will also have to signup and activate your student license unless you feel like paying.
 
 After cloning the repository, you should open the root folder inside CLion.
