@@ -15,7 +15,7 @@ TODO: add step for copying run configurations for WSL and Windows
 
 Download the LLVM Windows Installer on GitHub: [Link](https://github.com/llvm/llvm-project/releases/tag/llvmorg-18.1.8)
 
-Make sure that you add clang to your PATH variable so that you can invoke it from the command line.
+Make sure that you select the option to add LLVM to your PATH variable so that you can invoke it from the command line.
 
 Make sure that clang and lldb (debugger) can be invoked from the command line: `clang --version` `lldb --version`
 After that you will need to setup up your toolset inside of CLion.
