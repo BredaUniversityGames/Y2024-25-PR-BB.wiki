@@ -20,7 +20,7 @@ sudo apt-get update
 sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers clang llvm lld -y
 sudo apt-get install libvulkan-dev libsdl2-dev -y
 ```
-6. You can now return to Visual Studio, and select WSL-GCC-Debug in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
-7. Now select Engine from the startup projects and run it.
+6. You can now return to CLion and select ant WSL config in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
+7. Now select Run Engine from the launch configurations and run it.
 
 This should work correctly. Should it fail immediately, contact Ferri or others familiar.
