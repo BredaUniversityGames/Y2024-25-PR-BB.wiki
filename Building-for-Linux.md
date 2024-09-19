@@ -14,7 +14,7 @@ WSL is an emulator for Linux that can be used on Windows. Through this, we can c
 2. Install WSL with the following command: `wsl --install -d Ubuntu`. This will install the Ubuntu distro of Linux.
 3. After this has finished, reboot your system.
 4. After reboot, it should launch the command line and you can fill out some information for username and password.
-5. Then we have to run some command so we can successfully work with wsl and compile programs, these are:
+5. Then we have install some packages so we can successfully work with wsl and compile programs, these are:
 ```  
 sudo apt-get update
 sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers clang llvm lld -y
