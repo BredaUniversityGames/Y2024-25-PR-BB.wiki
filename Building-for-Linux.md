@@ -4,11 +4,6 @@ Since we are creating a native Linux application, we need to build our game to a
 
 This guide is based off of the official documentation, if something goes wrong refer to it as well. https://learn.microsoft.com/en-us/windows/wsl/install
 
-Before getting started, make sure you have the following Visual Studio modules installed (these can be found in the Visual Studio Installer):
-1. Desktop development with C++ (make sure CMake is enabled)
-2. Game development with C++
-3. Linux and embedded development with C++ 
-
 WSL is an emulator for Linux that can be used on Windows. Through this, we can compile to a Linux application using GCC or Clang. To get started:
 1. Open your terminal.
 2. Install WSL with the following command: `wsl --install -d Ubuntu`. This will install the Ubuntu distro of Linux.
@@ -20,6 +15,8 @@ sudo apt-get update
 sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers clang llvm lld -y
 sudo apt-get install libvulkan-dev libsdl2-dev -y
 ```
+5. In CLion, you must now configure your WSL toolchain, if you have installed WSL correctly it should show up on your CLion toolchain settings
+
 6. You can now return to CLion and select ant WSL config in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
 7. Now select Run Engine from the launch configurations and run it.
 
