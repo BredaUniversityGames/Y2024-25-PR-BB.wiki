@@ -15,14 +15,14 @@ sudo apt-get update
 sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers clang llvm lld -y
 sudo apt-get install libvulkan-dev libsdl2-dev -y
 ```
-5. In CLion, you must now configure your WSL toolchain, if you have installed WSL correctly it should show up on your CLion toolchain settings.
+6. In CLion, you must now configure your WSL toolchain, if you have installed WSL correctly it should show up on your CLion toolchain settings.
 
 ![image](https://github.com/user-attachments/assets/eacfb30a-a3d2-4e07-b54c-3dee47b1ddc3)
 
 You will need to change the C and C++ compilers to clang and clang++ respectively. The debugger you should use is still GDB though (it works better for Linux than LLDB, contrary to Windows).
 
-6. You can now return to CLion and select ant WSL config in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
+7. You can now return to CLion and select ant WSL config in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
 
-7. Now select Run Engine from the launch configurations and run it.
+8. Now select Run Engine from the launch configurations and run it.
 
 This should work correctly. Should it fail immediately, contact Ferri or others familiar.
