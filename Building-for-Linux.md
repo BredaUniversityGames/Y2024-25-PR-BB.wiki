@@ -12,17 +12,25 @@ WSL is an emulator for Linux that can be used on Windows. Through this, we can c
 5. Then we have install some packages so we can successfully work with wsl and compile programs, these are:
 ```  
 sudo apt-get update
-sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers clang llvm lld -y
-sudo apt-get install libvulkan-dev libsdl2-dev -y
+sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers clang llvm lld libsdl2-dev -y
 ```
-6. In CLion, you must now configure your WSL toolchain, if you have installed WSL correctly it should show up on your CLion toolchain settings.
+6. The vulkan-sdk package is necessary but is not available by default on the apt database. We have to add it manually, in reference to [the vulkan installation guide](https://vulkan.lunarg.com/doc/view/latest/linux/getting_started_ubuntu.html#:~:text=Your%20Ubuntu%20development%20and%20host%20systems%20must%20meet%20specific%20hardware)
+
+```  
+wget -qO- https://packages.lunarg.com/lunarg-signing-key-pub.asc | sudo tee /etc/apt/trusted.gpg.d/lunarg.asc
+sudo wget -qO /etc/apt/sources.list.d/lunarg-vulkan-jammy.list http://packages.lunarg.com/vulkan/lunarg-vulkan-jammy.list
+sudo apt update
+sudo apt install vulkan-sdk
+```
+
+7. In CLion, you must now configure your WSL toolchain, if you have installed WSL correctly it should show up on your CLion toolchain settings.
 
 ![image](https://github.com/user-attachments/assets/eacfb30a-a3d2-4e07-b54c-3dee47b1ddc3)
 
 You will need to change the C and C++ compilers to clang and clang++ respectively. The debugger you should use is still GDB though (it works better for Linux than LLDB, contrary to Windows).
 
-7. You can now return to CLion and select ant WSL config in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
+8. You can now return to CLion and select ant WSL config in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
 
-8. Now select Run Engine from the launch configurations and run it.
+9. Now select Run Engine from the launch configurations and run it.
 
 This should work correctly. Should it fail immediately, contact Ferri or others familiar.
