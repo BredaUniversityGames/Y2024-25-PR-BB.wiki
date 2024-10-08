@@ -11,8 +11,8 @@ WSL is an emulator for Linux that can be used on Windows. Through this, we can c
 4. After reboot, it should launch the command line and you can fill out some information for username and password.
 5. Then we have install some packages so we can successfully work with wsl and compile programs, these are:
 ```  
-sudo apt-get update
-sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers clang llvm lld libsdl2-dev -y
+sudo apt update
+sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayer libsdl2-dev -y
 ```
 6. The vulkan-sdk package is necessary but is not available by default on the apt database. We have to add it manually, in reference to [the vulkan installation guide](https://vulkan.lunarg.com/doc/view/latest/linux/getting_started_ubuntu.html#:~:text=Your%20Ubuntu%20development%20and%20host%20systems%20must%20meet%20specific%20hardware)
 
@@ -23,13 +23,14 @@ sudo apt update
 sudo apt install vulkan-sdk
 ```
 
+If you are running Ubuntu 24.04 (Noble Numbat) you will need to add to the noble database and not Jammy (instructions in the link above).
+
 7. In CLion, you must now configure your WSL toolchain, if you have installed WSL correctly it should show up on your CLion toolchain settings.
+You will need to make sure the C and C++ compilers to are gcc and g++ respectively and GDB as the debugger.
 
-![image](https://github.com/user-attachments/assets/eacfb30a-a3d2-4e07-b54c-3dee47b1ddc3)
+![image](https://github.com/user-attachments/assets/36ca0d52-e9b2-4ea9-8396-cd8de4ed5992)
 
-You will need to change the C and C++ compilers to clang and clang++ respectively. The debugger you should use is still GDB though (it works better for Linux than LLDB, contrary to Windows).
-
-8. You can now return to CLion and select ant WSL config in the configurations drop down. And it will try generate the CMake files, make sure this succeeds.
+8. You can now return to CLion and select a WSL config in the configurations drop down. It will try generate the CMake files, make sure this succeeds.
 
 9. Now select Run Engine from the launch configurations and run it.
 
