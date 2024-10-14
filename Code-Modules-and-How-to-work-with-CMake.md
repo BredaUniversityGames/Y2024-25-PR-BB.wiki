@@ -33,9 +33,31 @@ target_add_module(Engine *module_folder* *ModuleName*) # <--- Added Module
 
 ### Engine Modules
 
-In C++, If your module wants to include more than free functions and datatypes, you must derive from `ModuleInterface` and implement functions to initialize, shutdown and update your module
+In C++, If your module wants to include more than free functions and datatypes, you must derive from `ModuleInterface` and implement functions to initialize, shutdown and update your module.
 
-6. If your module declares a new class deriving from `ModuleInterface`, You must register it in `main.cpp`:
+```c++
+class ModuleInterface
+{
+public:
+    ModuleInterface() = default;
+    virtual ~ModuleInterface() = default;
+
+    NON_COPYABLE(ModuleInterface);
+    NON_MOVABLE(ModuleInterface);
+
+private:
+    // Return the desired tick order for this module
+    virtual ModuleTickOrder Init(Engine& engine) = 0;
+
+    // Ticking order is decided based on the returned value from Init
+    virtual void Tick(Engine& engine) = 0;
+
+    // Modules are shutdown in the order they are initialized
+    virtual void Shutdown(Engine& engine) = 0;
+};
+```
+
+If your module declares a new class deriving from `ModuleInterface`, You must register it in `main.cpp`:
 
 ```c++
 int main(int argc, char* argv[])
