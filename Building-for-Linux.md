@@ -12,7 +12,7 @@ WSL is an emulator for Linux that can be used on Windows. Through this, we can c
 5. Then we have install some packages so we can successfully work with wsl and compile programs, these are:
 ```  
 sudo apt update
-sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayer libsdl2-dev -y
+sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers libsdl2-dev -y
 ```
 6. The vulkan-sdk package is necessary but is not available by default on the apt database. We have to add it manually, in reference to [the vulkan installation guide](https://vulkan.lunarg.com/doc/view/latest/linux/getting_started_ubuntu.html#:~:text=Your%20Ubuntu%20development%20and%20host%20systems%20must%20meet%20specific%20hardware)
 
