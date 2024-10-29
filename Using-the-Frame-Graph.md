@@ -29,7 +29,7 @@ void RenderPass::RecordCommands(vk::CommandBuffer commandBuffer, uint32_t curren
 }
 ```
 
-Notice that some things are missing from how we did it with pipelines, namely:
+Notice that some things are missing and are different from how we did it with pipelines, namely:
 - Placing debug labels is no longer necessary (this is done via `FrameGraphNode`)
 - Viewports and scissors are no longer being set (this is done automatically by the render graph)
 
