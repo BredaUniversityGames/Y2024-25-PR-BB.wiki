@@ -11,4 +11,14 @@ Under the launch configurations, make sure that you have the presets for `Run En
 
 ![image](https://github.com/user-attachments/assets/659e3455-c653-426e-92b5-0cd05182de25)
 
+# Run configurations
+
+If they are not configured yet, you need to also set a run configuration so that CLion knows how to run your code and which executable to run (note these are different from CMake profiles)
+
+![image](https://github.com/user-attachments/assets/ef0bc342-9f18-492e-9e60-38edf6375a7f)
+
+For running the game itself, create a configuration that runs the Game executable, uses the Game target and uses a working directory of $ContentRoot$ (a macro that specifies the top level directory of the repository). For Unit Tests it is similar, but you want to create a Google Test launch configuration:
+
+![image](https://github.com/user-attachments/assets/84243a1a-870c-4193-b1dd-fdc95bdbcae9)
+
 After that, you should be able to configure, build and run the project.
