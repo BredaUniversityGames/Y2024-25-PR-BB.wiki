@@ -72,4 +72,11 @@ int main(int argc, char* argv[])
 }
 ```
 
+### Unit Tests
+
+Since unit tests might require access to private folders in a module, Unit tests are placed on a per module basis inside a dedicated `tests` folder, much like the `private` and `public` folders. Unit tests are not required for a module to compile successfully and tests are also only compiled for the unit test executable:
+
+![image](https://github.com/user-attachments/assets/92811089-ffa3-4e8e-a793-426c0f9aee12)
+
+
 This should be enough to get you started, if you have any problems please post them in the discord. Happy coding!
