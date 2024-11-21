@@ -1,13 +1,15 @@
 # General
-The Engine utilizes Google Test as a Unit Testing framework, compiling and running all the tests under the `tests` folder.
+The Engine utilizes Google Test as a Unit Testing framework, compiling and running all the registered tests
 
 # Running The Tests
-1. Specifying the CMake option `ENABLE_TESTS` (which by default is ON, but should be disabled for deployed builds), Google Test and all the unit tests will be compiled into the executable. This also defines the `TESTS_ENABLED` macro for code.
-2. Provide the `-T` flag as the first argument when running the executable so that tests will be run instead of the engine. The application returns `0` if all tests succeed, fail otherwise.
+1. Specifying the CMake option `ENABLE_TESTS` (which by default is ON, but should be disabled for deployed builds), Google Test and all the unit tests will be compiled into a dedicated UnitTests executable, alongside the engine.
+2. Run this executable manually or through CLion's Test explorer and you are in!
 
 # Writing more tests
 
-All tests should be placed inside the `tests` folder. If they are placed under `engine/source`, this will cause the non-test build to break. Learn more about Google Test syntax here: [Testing Reference](https://google.github.io/googletest/reference/testing.html), [Asserts Reference](https://google.github.io/googletest/reference/assertions.html). 
+All tests should either be placed under the global `tests` folder or, preferably, under a `tests` folder inside a module (if your unit tests are testing a specific module, which is the usual case). Create a source file, include google test and your required headers and then you can write your tests.
+
+Learn more about Google Test syntax here before starting though: [Testing Reference](https://google.github.io/googletest/reference/testing.html), [Asserts Reference](https://google.github.io/googletest/reference/assertions.html). 
 
 Test Suites represent a category or group of tests. Each category should relate to a specific feature / data structure / module. A test name should be representative of what the test checks, like a specific edge case or set of inputs. Keep tests short and plentiful.
 
@@ -45,4 +47,4 @@ TEST(ShouldBeCommented, GuaranteedFail)
 }
 ```
 
-Google Test contains many more capabilities like Test Fixtures, Mocking, etc... This guid will be expanded if these features prove useful in the context of the project.
+Google Test contains many more capabilities like Test Fixtures, Mocking, etc... This guide will be expanded if these features prove useful in the context of the project.
