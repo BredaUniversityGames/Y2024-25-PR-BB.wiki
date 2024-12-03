@@ -9,6 +9,20 @@ You should see a menu popup for configuring CMake. Remove the default `Debug` co
 
 ![image](https://github.com/user-attachments/assets/6e3047c1-f0a8-4250-8842-f48bfa897a47)
 
+## Toolchain for Windows
+
+(To see toolchain setup for building on WSL, check Building For Linux)
+
+Our project support clang using the MSVC toolchain on CLion. On windows, you need to have clang and llvm installed and setup up on you PATH. To do this easily, you can use a package manager like [Chocolatey](https://chocolatey.org/install) and run `choco install llvm` on an admin terminal. After that, you should check if you have clang accessible from terminal by checking `clang -v`.
+
+On CLion side, you should already be able to compile the project, but for better debugging experience you will need to setup the proper toolchain and debugger:
+
+![image](https://github.com/user-attachments/assets/2ac774b1-e7f0-42ec-9b5c-1941ef2147b4)
+
+A couple things to note: make sure that ninja is the build tool, the C and C++ compiler are both clang and clang++ respectfully and the debugger is set to LLDB (the clang native debugger).
+
+That should be it for you to be able to compile the project in acceptable speeds!
+
 ## Run configurations
 
 If they are not configured yet, you need to also set a run configuration so that CLion knows how to run your code and which executable to run (note these are different from CMake profiles)
