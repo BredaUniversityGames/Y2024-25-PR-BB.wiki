@@ -1,4 +1,4 @@
-## Install
+## Install CLion
 
 Install CLion from their website: [Link](https://www.jetbrains.com/clion/)
 
