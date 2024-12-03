@@ -12,7 +12,7 @@ WSL is an emulator for Linux that can be used on Windows. Through this, we can c
 5. Then we have install some packages so we can successfully work with wsl and compile programs, these are:
 ```  
 sudo apt update
-sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers libsdl2-dev -y
+sudo apt install cmake ninja-build build-essential gdb vulkan-validationlayers clang llvm libsdl2-dev -y
 ```
 6. The vulkan-sdk package is necessary but is not available by default on the apt database. We have to add it manually, in reference to [the vulkan installation guide](https://vulkan.lunarg.com/doc/view/latest/linux/getting_started_ubuntu.html#:~:text=Your%20Ubuntu%20development%20and%20host%20systems%20must%20meet%20specific%20hardware)
 
@@ -26,9 +26,9 @@ sudo apt install vulkan-sdk
 If you are running Ubuntu 24.04 (Noble Numbat) you will need to add to the noble database and not Jammy (instructions in the link above).
 
 7. In CLion, you must now configure your WSL toolchain, if you have installed WSL correctly it should show up on your CLion toolchain settings.
-You will need to make sure the C and C++ compilers to are gcc and g++ respectively and GDB as the debugger.
+You will need to make sure the C and C++ compilers to are clang and clang++ respectively and GDB as the debugger (this is fine as on Linux, GDB is compatible with clang built executables).
 
-![image](https://github.com/user-attachments/assets/36ca0d52-e9b2-4ea9-8396-cd8de4ed5992)
+![image](https://github.com/user-attachments/assets/30711a00-b265-4635-9c92-3cb68ad1d05f)
 
 8. You can now return to CLion and select a WSL config in the configurations drop down. It will try generate the CMake files, make sure this succeeds.
 
