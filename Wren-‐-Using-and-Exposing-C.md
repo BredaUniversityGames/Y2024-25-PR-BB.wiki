@@ -52,7 +52,7 @@ auto& engineAPI = scripting.GetEngineClass();
 engineAPI.func<&WrenEngine::GetModule<TimeModule>>("GetTime");
 ```
 
-For more information, please refer to [wrenbind's documentation](https://matusnovak.github.io/wrenbind17/tutorial/custom_types/) especially the section about adding custom types. What follows is an example of exposing glm's `vec3`:
+For more information, please refer to [wrenbind's documentation](https://matusnovak.github.io/wrenbind17/tutorial/custom_types/), especially the section about adding custom types. What follows is an example of exposing glm's `vec3`:
 
 ```c++
 auto& foreignAPI = vm.module("Engine");
