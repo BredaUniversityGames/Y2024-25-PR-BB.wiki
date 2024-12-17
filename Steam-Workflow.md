@@ -4,7 +4,7 @@ This page describes some of the workflows to use with Steam, such as opting into
 
 Running Steam in developer mode gives you access to extra features, such as opting into development branches of Steam applications. To start the process, make sure Steam is not running in the background.
 
-1. Open the command prompt in Steam's install directory.
+1. Open command prompt in Steam's install directory.
 2. Run the `steam.exe --dev` command.
 3. Wait a few seconds and Steam should pop up, the interface of developer mode looks the same as the normal Steam interface.
 
