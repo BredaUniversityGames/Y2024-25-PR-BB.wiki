@@ -1,4 +1,4 @@
-This page describes some of the workflows to use with Steam, such as opting into the development branch and uploading build manually, which is needed for public releases.
+This page describes some of the workflows to use with Steam, such as opting into the development branch and uploading a build manually, which is needed for public releases.
 
 ## Starting Steam in developer mode
 
