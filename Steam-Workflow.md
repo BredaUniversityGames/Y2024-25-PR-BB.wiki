@@ -1,6 +1,6 @@
 This page describes some of the workflows to use with Steam, such as opting into the development branch and uploading build manually, which is needed for public releases.
 
-## Starting Steam in development mode
+## Starting Steam in developer mode
 
 Running Steam in developer mode gives you access to extra features, such as opting into development branches of Steam applications. To start the process, make sure Steam is not running in the background.
 
