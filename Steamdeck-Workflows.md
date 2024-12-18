@@ -30,11 +30,11 @@ In the SteamOS Devkit Client head over to the Title Upload option in the menu ba
 
 Use the following sections:
 
-![image](https://github.com/user-attachments/assets/68730caa-89b4-4ba6-88bb-766c2819a643)
+![image](https://github.com/user-attachments/assets/610943ff-5809-46e3-b6a0-120cee21780b)
 
-Currently the steam_build folder is something that manually has to be set up. You can create the folder yourself and copy over the assets and shaders folders. Finally copy over the executable into this folder.
+The `linux-dev-rel` folder is automatically generated using the `package_dev_rel_linux.bat` script inside the `scripts/build-system` folder. Before you run the script, make sure you have the release configuration built. You can also use the release with debug information configuration, by building that configuration and packaging it using the `package_dev_rel_deb_linux.bat` script, in that case make sure to change the `Local Folder` option above to point to the `package/linux-dev-rel-deb` folder.
 
-When everything matches the image above, and you have set up the steam_build folder with all the correct data, you can hit "Upload".
+When everything matches the image above, and the packaging process succeeded, you can hit "Upload".
 
 ## GPU profiling
 
