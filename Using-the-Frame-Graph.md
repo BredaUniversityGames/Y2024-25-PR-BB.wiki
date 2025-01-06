@@ -123,8 +123,8 @@ FrameGraphNodeCreation skyDomePass { *_skydomePipeline };
     skyDomePass.SetName("Sky dome pass")
     .SetDebugLabelColor(glm::vec3 { 17.0f, 138.0f, 178.0f } / 255.0f)
     .AddInput(_gBuffers->Depth(), FrameGraphResourceType::eAttachment)
-    .AddOutput(_hdrTarget, FrameGraphResourceType::eAttachment, true)
-    .AddOutput(_brightnessTarget, FrameGraphResourceType::eAttachment, true);
+    .AddOutput(_hdrTarget, FrameGraphResourceType::eAttachment, true) // Setting `allowSimultaneousWrites` to true for this resource in this pass
+    .AddOutput(_brightnessTarget, FrameGraphResourceType::eAttachment, true); // Setting `allowSimultaneousWrites` to true for this resource in this pass
 ```
 
 In this case, there are no memory barriers and the 2 passes can run in parallel, even though they write to the same resources.
