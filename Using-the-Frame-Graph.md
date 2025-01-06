@@ -73,6 +73,63 @@ frameGraph.AddNode(geometryPass)
 Then when the renderer updates, it calls the `RenderCommands` on the Frame Graph, which automatically renders all of the render passes for us.
 
 
+## Reusing output resources
+
+Once working with multiple passes, you may want to reuse an output resources to write data to the same structure. To do this you can just give the resource as an output of a pass like normally. In the example below you can see that `_fxaaTarget` is reused for multiple passes.
+
+```cpp
+FrameGraphNodeCreation fxaaPass { *_fxaaPipeline };
+fxaaPass.SetName("FXAA pass")
+    .SetDebugLabelColor(glm::vec3 { 139.0f, 190.0f, 16.0f } / 255.0f)
+    .AddInput(_tonemappingTarget, FrameGraphResourceType::eTexture)
+    .AddOutput(_fxaaTarget, FrameGraphResourceType::eAttachment);
+
+FrameGraphNodeCreation uiPass { *_uiPipeline };
+uiPass.SetName("UI pass")
+    .SetDebugLabelColor(glm::vec3 { 255.0f, 255.0f, 255.0f })
+    .AddOutput(_fxaaTarget, FrameGraphResourceType::eAttachment);
+
+FrameGraphNodeCreation debugPass { *_debugPipeline };
+debugPass.SetName("Debug pass")
+    .SetDebugLabelColor(glm::vec3 { 0.0f, 1.0f, 1.0f })
+    .AddInput(_gBuffers->Depth(), FrameGraphResourceType::eAttachment)
+    .AddOutput(_fxaaTarget, FrameGraphResourceType::eAttachment);
+```
+
+The only caveat you have to keep in mind is that in this case, the frame graph has no way of knowing what the order of the passes are, since the resources can be reused in an arbitrary order. To solve this, you have to make sure you add those passes in the correct order to the frame graph. Based on the example above, it would be this order:
+
+```cpp
+.AddNode(fxaaPass)
+.AddNode(uiPass)
+.AddNode(debugPass)
+```
+
+The frame graph also automatically makes sure the memory barriers are generated so a resources is not written to at the same time. But sometimes you want to write at the same time, for example the lighting and sky dome passes. We can force the frame graph to not generate memory barriers for a reused resource in a render pass, by specifying the `allowSimultaneousWrites` argument when passing the resource to the node:
+
+```cpp
+FrameGraphNodeCreation lightingPass { *_lightingPipeline };
+lightingPass.SetName("Lighting pass")
+    .SetDebugLabelColor(glm::vec3 { 255.0f, 209.0f, 102.0f } / 255.0f)
+    .AddInput(_gBuffers->Attachments()[0], FrameGraphResourceType::eTexture)
+    .AddInput(_gBuffers->Attachments()[1], FrameGraphResourceType::eTexture)
+    .AddInput(_gBuffers->Attachments()[2], FrameGraphResourceType::eTexture)
+    .AddInput(_gBuffers->Attachments()[3], FrameGraphResourceType::eTexture)
+    .AddInput(_ssaoTarget, FrameGraphResourceType::eTexture)
+    .AddInput(_gBuffers->Shadow(), FrameGraphResourceType::eTexture)
+    .AddOutput(_hdrTarget, FrameGraphResourceType::eAttachment)
+    .AddOutput(_brightnessTarget, FrameGraphResourceType::eAttachment);
+
+FrameGraphNodeCreation skyDomePass { *_skydomePipeline };
+    skyDomePass.SetName("Sky dome pass")
+    .SetDebugLabelColor(glm::vec3 { 17.0f, 138.0f, 178.0f } / 255.0f)
+    .AddInput(_gBuffers->Depth(), FrameGraphResourceType::eAttachment)
+    .AddOutput(_hdrTarget, FrameGraphResourceType::eAttachment, true)
+    .AddOutput(_brightnessTarget, FrameGraphResourceType::eAttachment, true);
+```
+
+In this case, there are no memory barriers and the 2 passes can run in parallel, even though they write to the same resources.
+
+
 ## Using reference resources
 
 One more important note is the `FrameGraphResourceType::eReference` bitflag, which can be added to a resource type. This type is exclusively used to ensure correct node ordering when the pass does not actually use a resource. Let's take a look at an example to better understand this:
