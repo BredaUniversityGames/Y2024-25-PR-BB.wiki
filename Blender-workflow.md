@@ -1,5 +1,3 @@
-# Blender workflow
-
 
 ### Prefixes for the different gameplay objects.
 
