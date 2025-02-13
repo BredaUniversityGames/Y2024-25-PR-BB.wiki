@@ -18,7 +18,7 @@ To test our newest Steam builds that are uploaded onto the development branch on
 ![image](https://github.com/user-attachments/assets/777722d6-b0bd-4063-8f4f-e504638540bb)
 
 3. Go to the `Betas` tab.
-4. In the `Private Betas` section, enter the development branch's password, which can be found in the `Steam Build` show-and-tell post on Discord, and click `Check Code`. `Success! Beta unlocked.` should pop up, if it doesn't and you get an error, contact Marcin.
+4. (PASSWORD CURRENTLY DISABLED, THIS STEP CAN BE SKIPPED) In the `Private Betas` section, enter the development branch's password, which can be found in the `Steam Build` show-and-tell post on Discord, and click `Check Code`. `Success! Beta unlocked.` should pop up, if it doesn't and you get an error, contact Marcin.
 
 ![Untitled](https://github.com/user-attachments/assets/9346e710-fa97-4d3e-b660-f800b2dd2fce)
 
