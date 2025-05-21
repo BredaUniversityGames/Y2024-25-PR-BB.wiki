@@ -68,7 +68,6 @@ When the work on a branch is ready to be reviewed, you can open a pull request.
 
 1. Have an agreement on public API before making a pull request - API can change after discussion.
   - Reviewer should check if API make sense and is followed.
-  - Review should be done by at least one PR, preferably two.
 2. Perform a review on your own code first, and check for any conventions not matching and making sure the code is ready to be reviewed.
 3. Let the assigned reviewers know that they need to review your PR.
 4. Process the comments of the reviewers.
